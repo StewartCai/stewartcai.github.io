@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stewart Cai | Engineering Student</title>
+  <meta name="description" content="Personal website of Stewart Cai, engineering student: projects, notes and small engineering tools.">
+  <style>
+    :root {
+      --bg: #f7f7f4; --card: #ffffff; --text: #1d1f21; --muted: #5f6368;
+      --accent: #0b6e69; --accent-soft: #e3f1ef; --border: #e2e2dc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121416; --card: #1b1e21; --text: #e8eaed; --muted: #9aa0a6;
+              --accent: #4fc1b7; --accent-soft: #1d3331; --border: #2c3034; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent); }
+    nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--border); z-index: 10; }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; }
+    nav .logo { font-weight: 700; text-decoration: none; color: var(--text); }
+    nav .links a { margin-left: 18px; text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+    nav .links a:hover { color: var(--accent); }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 72px 0 48px; }
+    header h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 8px; }
+    header p { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0; }
+    .tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: var(--accent-soft); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; }
+    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.4rem; margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card .meta { margin-top: 12px; font-size: 0.8rem; color: var(--accent); }
+    .calc label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    .calc input, .calc select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+                                background: var(--bg); color: var(--text); font-size: 1rem; }
+    .calc .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .calc button { background: var(--accent); color: #fff; border: 0; padding: 10px 18px; border-radius: 8px;
+                   font-size: 1rem; cursor: pointer; }
+    .result { margin-top: 14px; font-size: 1.05rem; }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+    @media (max-width: 520px) { nav .links a { margin-left: 12px; } .calc .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#">Stewart Cai</a>
+      <div class="links">
+        <a href="#projects">Projects</a>
+        <a href="#tools">Tools</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header>
+      <h1>Hi, I'm Stewart 👋</h1>
+      <p>Engineering student interested in thermo-fluids, numerical methods and building things that work in the real world.</p>
+      <div class="tags">
+        <span class="tag">Fluid Mechanics</span>
+        <span class="tag">Heat Transfer</span>
+        <span class="tag">Thermodynamics</span>
+        <span class="tag">Numerical Methods</span>
+        <span class="tag">ESP32 / IoT</span>
+      </div>
+    </header>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>SunSip</h3>
+          <p>Solar-powered water filtration device with ESP32-based IoT monitoring. Group design project.</p>
+          <div class="meta">Design · Embedded · Team project</div>
+        </div>
+        <div class="card">
+          <h3>Coming soon</h3>
+          <p>Next project goes here: add a short description, your role, and a photo or link.</p>
+          <div class="meta">Edit index.html to update</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>Tools</h2>
+      <div class="card calc">
+        <h3>LMTD calculator</h3>
+        <p style="margin-bottom:16px">Log mean temperature difference for a two-stream heat exchanger.</p>
+        <div class="row">
+          <div><label for="thi">Hot inlet T<sub>h,in</sub> (°C)</label><input id="thi" type="number" value="150"></div>
+          <div><label for="tho">Hot outlet T<sub>h,out</sub> (°C)</label><input id="tho" type="number" value="90"></div>
+        </div>
+        <div class="row">
+          <div><label for="tci">Cold inlet T<sub>c,in</sub> (°C)</label><input id="tci" type="number" value="20"></div>
+          <div><label for="tco">Cold outlet T<sub>c,out</sub> (°C)</label><input id="tco" type="number" value="60"></div>
+        </div>
+        <div class="row">
+          <div><label for="flow">Flow arrangement</label>
+            <select id="flow"><option value="counter">Counter-flow</option><option value="parallel">Parallel-flow</option></select>
+          </div>
+          <div style="display:flex;align-items:flex-end"><button onclick="calcLMTD()">Calculate</button></div>
+        </div>
+        <div class="result" id="lmtd-result"></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>GitHub: <a href="https://github.com/StewartCai">@StewartCai</a></p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Stewart Cai · Hosted on GitHub Pages</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    function calcLMTD() {
+      var thi = parseFloat(document.getElementById("thi").value);
+      var tho = parseFloat(document.getElementById("tho").value);
+      var tci = parseFloat(document.getElementById("tci").value);
+      var tco = parseFloat(document.getElementById("tco").value);
+      var flow = document.getElementById("flow").value;
+      var out = document.getElementById("lmtd-result");
+      var dt1, dt2;
+      if (flow === "counter") { dt1 = thi - tco; dt2 = tho - tci; }
+      else { dt1 = thi - tci; dt2 = tho - tco; }
+      if ([thi, tho, tci, tco].some(isNaN)) { out.textContent = "Please fill in all four temperatures."; return; }
+      if (dt1 <= 0 || dt2 <= 0) { out.textContent = "Temperature cross: ΔT must be positive at both ends for this arrangement."; return; }
+      var lmtd = Math.abs(dt1 - dt2) < 1e-9 ? dt1 : (dt1 - dt2) / Math.log(dt1 / dt2);
+      out.innerHTML = "ΔT₁ = " + dt1.toFixed(2) + " °C, ΔT₂ = " + dt2.toFixed(2) + " °C<br><strong>LMTD = " + lmtd.toFixed(2) + " °C</strong>";
+    }
+    calcLMTD();
+  </script>
+</body>
+</html>
