@@ -43,6 +43,8 @@
     .calc button { background: var(--accent); color: #fff; border: 0; padding: 10px 18px; border-radius: 8px;
                    font-size: 1rem; cursor: pointer; }
     .result { margin-top: 14px; font-size: 1.05rem; }
+    .toolink { display: block; text-decoration: none; color: inherit; }
+    .toolink:hover { border-color: var(--accent); }
     footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
     @media (max-width: 520px) { nav .links a { margin-left: 12px; } .calc .row { grid-template-columns: 1fr; } }
   </style>
@@ -53,7 +55,7 @@
       <a class="logo" href="#">Stewart Cai</a>
       <div class="links">
         <a href="#projects">Projects</a>
-        <a href="#tools">Tools</a>
+        <a href="tools.html">Tools</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -89,26 +91,12 @@
     </section>
 
     <section id="tools">
-      <h2>Tools</h2>
-      <div class="card calc">
-        <h3>LMTD calculator</h3>
-        <p style="margin-bottom:16px">Log mean temperature difference for a two-stream heat exchanger.</p>
-        <div class="row">
-          <div><label for="thi">Hot inlet T<sub>h,in</sub> (°C)</label><input id="thi" type="number" value="150"></div>
-          <div><label for="tho">Hot outlet T<sub>h,out</sub> (°C)</label><input id="tho" type="number" value="90"></div>
-        </div>
-        <div class="row">
-          <div><label for="tci">Cold inlet T<sub>c,in</sub> (°C)</label><input id="tci" type="number" value="20"></div>
-          <div><label for="tco">Cold outlet T<sub>c,out</sub> (°C)</label><input id="tco" type="number" value="60"></div>
-        </div>
-        <div class="row">
-          <div><label for="flow">Flow arrangement</label>
-            <select id="flow"><option value="counter">Counter-flow</option><option value="parallel">Parallel-flow</option></select>
-          </div>
-          <div style="display:flex;align-items:flex-end"><button onclick="calcLMTD()">Calculate</button></div>
-        </div>
-        <div class="result" id="lmtd-result"></div>
-      </div>
+      <h2>Engineering tools</h2>
+      <a class="card toolink" href="tools.html">
+        <h3>13 calculators →</h3>
+        <p>Unit converter, statistics, linear regression, Reynolds number, pipe pressure drop, LMTD, ε-NTU, thermal resistance, ideal gas law, root finding, numerical integration, ODE solver and linear systems.</p>
+        <div class="meta">Fluids · Heat transfer · Thermodynamics · Numerical methods</div>
+      </a>
     </section>
 
     <section id="contact">
@@ -123,22 +111,6 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-    function calcLMTD() {
-      var thi = parseFloat(document.getElementById("thi").value);
-      var tho = parseFloat(document.getElementById("tho").value);
-      var tci = parseFloat(document.getElementById("tci").value);
-      var tco = parseFloat(document.getElementById("tco").value);
-      var flow = document.getElementById("flow").value;
-      var out = document.getElementById("lmtd-result");
-      var dt1, dt2;
-      if (flow === "counter") { dt1 = thi - tco; dt2 = tho - tci; }
-      else { dt1 = thi - tci; dt2 = tho - tco; }
-      if ([thi, tho, tci, tco].some(isNaN)) { out.textContent = "Please fill in all four temperatures."; return; }
-      if (dt1 <= 0 || dt2 <= 0) { out.textContent = "Temperature cross: ΔT must be positive at both ends for this arrangement."; return; }
-      var lmtd = Math.abs(dt1 - dt2) < 1e-9 ? dt1 : (dt1 - dt2) / Math.log(dt1 / dt2);
-      out.innerHTML = "ΔT₁ = " + dt1.toFixed(2) + " °C, ΔT₂ = " + dt2.toFixed(2) + " °C<br><strong>LMTD = " + lmtd.toFixed(2) + " °C</strong>";
-    }
-    calcLMTD();
   </script>
 </body>
 </html>
