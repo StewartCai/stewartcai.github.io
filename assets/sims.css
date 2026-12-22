@@ -1,0 +1,34 @@
+/* Simulation stages: full size on lab.html, small on the home page. */
+[data-sim], [data-mini] { position: relative; overflow: hidden; }
+[data-sim] canvas, [data-mini] canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage-column { background: var(--wash-dic); --tint: var(--paper); }
+.stage-tank { background: var(--wash-cop); --tint: var(--paper); }
+.stage-flow canvas { touch-action: pan-y; }
+[data-sim].stage-flow canvas { cursor: grab; touch-action: none; }
+[data-sim].stage-heat canvas { touch-action: none; }
+
+/* ---- lab.html ---- */
+.tabs { border-bottom: 1px solid var(--line); }
+.tabs .wrap { display: flex; gap: clamp(16px, 2.6vw, 34px); overflow-x: auto; scrollbar-width: none; }
+.tabs a { flex: none; color: var(--soft); text-decoration: none; font-weight: 600; padding: 12px 0 11px; border-bottom: 4px solid transparent; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { color: var(--ink); border-color: var(--dic); }
+.sim .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 8px 48px; align-items: end; padding-block: clamp(20px, 2.6vw, 34px); }
+.sim .head .lede { margin: 0; }
+[data-sim] { height: clamp(320px, 54svh, 580px); }
+.panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 22px 40px; padding-block: 26px 10px; }
+.panel .pick { grid-column: span 1; }
+.tries { padding-block: 18px 8px; }
+.tries p { font-weight: 700; margin-bottom: 10px; }
+.tries .acts button { font: 550 16px/1.3 var(--sans); text-align: left; color: var(--ink); background: var(--wash-cop); border: 0; border-radius: 3px; padding: 11px 15px; min-height: 44px; cursor: pointer; }
+.tries .acts button:hover { background: var(--cop); color: light-dark(#fff, #10202e); }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 30px 56px; padding-block: clamp(28px, 4vw, 48px) clamp(48px, 7vw, 88px); }
+.notes h3 { margin-bottom: 12px; }
+@media (max-width: 760px) {
+  .sim .head { grid-template-columns: 1fr; }
+  [data-sim] { height: 460px; }
+  [data-sim="flow"] { height: 300px; }
+  [data-sim="heat"] { height: 340px; }
+  [data-sim="column"] { height: min(calc(100vw + 34px), 520px); }
+  [data-sim="tank"] { height: 600px; }
+}

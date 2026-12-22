@@ -1,116 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stewart Cai | Engineering Student</title>
-  <meta name="description" content="Personal website of Stewart Cai, engineering student: projects, notes and small engineering tools.">
-  <style>
-    :root {
-      --bg: #f7f7f4; --card: #ffffff; --text: #1d1f21; --muted: #5f6368;
-      --accent: #0b6e69; --accent-soft: #e3f1ef; --border: #e2e2dc;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #121416; --card: #1b1e21; --text: #e8eaed; --muted: #9aa0a6;
-              --accent: #4fc1b7; --accent-soft: #1d3331; --border: #2c3034; }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-           background: var(--bg); color: var(--text); line-height: 1.6; }
-    a { color: var(--accent); }
-    nav { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--border); z-index: 10; }
-    nav .wrap { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; }
-    nav .logo { font-weight: 700; text-decoration: none; color: var(--text); }
-    nav .links a { margin-left: 18px; text-decoration: none; color: var(--muted); font-size: 0.95rem; }
-    nav .links a:hover { color: var(--accent); }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-    header { padding: 72px 0 48px; }
-    header h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 8px; }
-    header p { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0; }
-    .tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { background: var(--accent-soft); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; }
-    section { padding: 36px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 1.4rem; margin: 0 0 18px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .card .meta { margin-top: 12px; font-size: 0.8rem; color: var(--accent); }
-    .calc label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
-    .calc input, .calc select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
-                                background: var(--bg); color: var(--text); font-size: 1rem; }
-    .calc .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    .calc button { background: var(--accent); color: #fff; border: 0; padding: 10px 18px; border-radius: 8px;
-                   font-size: 1rem; cursor: pointer; }
-    .result { margin-top: 14px; font-size: 1.05rem; }
-    .toolink { display: block; text-decoration: none; color: inherit; }
-    .toolink:hover { border-color: var(--accent); }
-    footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
-    @media (max-width: 520px) { nav .links a { margin-left: 12px; } .calc .row { grid-template-columns: 1fr; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stewart Cai | Engineering student</title>
+<meta name="description" content="Stewart Cai studies engineering. Simulations to play with, 14 engineering calculators, skills for Claude, and SunSip, a solar-powered water filter.">
+<meta property="og:title" content="Stewart Cai">
+<meta property="og:description" content="Simulations to play with, engineering calculators and skills for Claude.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stewartcai.github.io/">
+<meta property="og:image" content="https://stewartcai.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/sims.css">
+<link rel="stylesheet" href="assets/home.css">
 </head>
-<body>
-  <nav>
-    <div class="wrap">
-      <a class="logo" href="#">Stewart Cai</a>
-      <div class="links">
-        <a href="#projects">Projects</a>
-        <a href="tools.html">Tools</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
+<body class="home">
+<nav class="top" aria-label="Site"><div class="wrap">
+  <a class="brand" href="index.html" aria-current="page"><span class="full">Stewart Cai</span><span class="short">Home</span></a>
+  <a href="lab.html">Simulations</a>
+  <a href="tools.html">Calculators</a>
+  <a href="skills.html">Skills</a>
+  <a href="#project">Project</a>
+</div></nav>
 
-  <div class="wrap">
-    <header>
-      <h1>Hi, I'm Stewart 👋</h1>
-      <p>Engineering student interested in thermo-fluids, numerical methods and building things that work in the real world.</p>
-      <div class="tags">
-        <span class="tag">Fluid Mechanics</span>
-        <span class="tag">Heat Transfer</span>
-        <span class="tag">Thermodynamics</span>
-        <span class="tag">Numerical Methods</span>
-        <span class="tag">ESP32 / IoT</span>
-      </div>
-    </header>
+<main>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>SunSip</h3>
-          <p>Solar-powered water filtration device with ESP32-based IoT monitoring. Group design project.</p>
-          <div class="meta">Design · Embedded · Team project</div>
-        </div>
-        <div class="card">
-          <h3>Coming soon</h3>
-          <p>Next project goes here: add a short description, your role, and a photo or link.</p>
-          <div class="meta">Edit index.html to update</div>
-        </div>
-      </div>
-    </section>
+<div class="tunnel"><h1><span>Stewart</span> <span>Cai</span></h1></div>
 
-    <section id="tools">
-      <h2>Engineering tools</h2>
-      <a class="card toolink" href="tools.html">
-        <h3>13 calculators →</h3>
-        <p>Unit converter, statistics, linear regression, Reynolds number, pipe pressure drop, LMTD, ε-NTU, thermal resistance, ideal gas law, root finding, numerical integration, ODE solver and linear systems.</p>
-        <div class="meta">Fluids · Heat transfer · Thermodynamics · Numerical methods</div>
-      </a>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>GitHub: <a href="https://github.com/StewartCai">@StewartCai</a></p>
-    </section>
+<div class="wrap intro">
+  <p class="big">I study engineering. This is where I put what I build: simulations you can play with, calculators, and skills that teach Claude to do process calculations.</p>
+  <div>
+    <p class="small">The water around my name is a real flow calculation. It runs in your browser, and the letters are the walls. Move your pointer through it.</p>
+    <button type="button" class="btn ghost" id="flow-pause" hidden>Stop the water</button>
   </div>
+</div>
 
-  <footer>
-    <div class="wrap">© <span id="year"></span> Stewart Cai · Hosted on GitHub Pages</div>
-  </footer>
+<section class="wrap sims" aria-labelledby="h-sims">
+  <h2 id="h-sims">Simulations</h2>
+  <p class="lede">Each one solves the real equations while you change things. Every page shows the equations and says how the result was checked.</p>
+  <div class="plates">
+    <a class="plate" href="lab.html#flow"><div data-mini="flow"></div><h3>Flow past anything</h3><p>Put a cylinder, a wing or your own drawing into a stream of water.</p></a>
+    <a class="plate" href="lab.html#column"><div data-mini="column"></div><h3>Distillation column</h3><p>Drag the feed and the products, and see how many stages it takes.</p></a>
+    <a class="plate" href="lab.html#tank"><div data-mini="tank"></div><h3>Hold the level</h3><p>Tune a controller, or take the valve yourself and try to beat it.</p></a>
+    <a class="plate" href="lab.html#heat"><div data-mini="heat"></div><h3>Same heat, two materials</h3><p>Copper and steel, heated from the left at the same moment.</p></a>
+  </div>
+</section>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<section class="project band" id="project" aria-labelledby="h-project">
+  <figure class="wrap cycle">
+    <svg class="pfd" viewBox="0 0 560 664" data-step="1" role="img" aria-label="Flow diagram of SunSip. Raw water is pumped into a filter column, then into a box with sensors. Valve A sends cloudy water back. Valve B lets clear water into a heating chamber, and from there it goes into a glass. An ESP32 reads the sensors and moves the pump and the valves.">
+      <!-- signals -->
+      <path class="sig" d="M520 215V44H132V66"/>
+      <path class="sig s1" d="M345 402H452V305"/>
+      <path class="sig" d="M508 305V482H300M260 482H150V440"/>
+      <!-- pipes -->
+      <path class="ln" d="M8 90H108M156 90H280V122M280 330V370M280 440V468M280 496V524M215 420H166M134 420H62V90M355 566H455V588"/>
+      <!-- moving water -->
+      <path class="run r1" d="M8 90H108M156 90H280V122"/>
+      <path class="run r2" d="M280 334V368"/>
+      <path class="run r3" d="M215 420H166M134 420H62V94"/>
+      <path class="run r4" d="M280 442V466M280 498V522"/>
+      <path class="run r5" d="M357 566H455V592"/>
+      <!-- pump -->
+      <circle class="shell" cx="132" cy="90" r="24"/><path d="M122 76L150 90L122 104Z" fill="#fff"/>
+      <text x="132" y="136" text-anchor="middle">pump</text>
+      <text x="8" y="72">raw water</text>
+      <!-- filter -->
+      <rect class="shell" x="230" y="122" width="100" height="208" rx="12"/>
+      <rect class="liq murky m-top" x="233" y="140" width="94" height="28"/>
+      <g class="beds">
+        <path d="M233 168H327V204H233Z" fill="#f3dcea"/><path d="M233 204H327V246H233Z" fill="#2b0d2e"/><path d="M233 246H327V288H233Z" fill="#e3b27c"/><path d="M233 288H327V318Q327 327 318 327H242Q233 327 233 318Z" fill="#a98fb0"/>
+      </g>
+      <text x="218" y="191" text-anchor="end">wool</text><text x="218" y="230" text-anchor="end">carbon</text><text x="218" y="272" text-anchor="end">sand</text><text x="218" y="312" text-anchor="end">gravel</text>
+      <!-- sensors -->
+      <rect class="shell" x="215" y="370" width="130" height="70" rx="8"/>
+      <path class="liq murky m-box" d="M217 396H343V432Q343 438 337 438H223Q217 438 217 432Z"/><path class="liq w-box" d="M217 396H343V432Q343 438 337 438H223Q217 438 217 432Z"/>
+      <path class="probe" d="M252 378V420M308 378V420"/>
+      <text x="296" y="360">clarity and pH</text>
+      <!-- valves -->
+      <path class="vlv va" d="M134 408V432L166 408V432Z"/><path class="vlv vb" d="M268 466H292L268 498H292Z"/>
+      <text x="150" y="398" text-anchor="middle">valve A</text><text x="304" y="474">valve B</text>
+      <!-- heating chamber -->
+      <rect class="shell" x="205" y="524" width="150" height="112" rx="12"/>
+      <path class="liq w-heat" d="M207 552H353V624Q353 634 343 634H217Q207 634 207 624Z"/>
+      <path class="hot" d="M226 604L242 582L258 604L274 582L290 604L306 582L322 604L336 584"/>
+      <text x="192" y="572" text-anchor="end">heating</text><text x="192" y="594" text-anchor="end">chamber</text>
+      <!-- glass -->
+      <path class="liq w-glass" d="M429 612H483L478 650Q477 656 471 656H441Q435 656 434 650Z"/>
+      <path class="ln" d="M425 588L433 650Q434 658 442 658H470Q478 658 479 650L487 588"/>
+      <!-- dashboard -->
+      <g class="screen"><rect x="404" y="215" width="148" height="90" rx="10"/><text x="478" y="255">Filtering</text><text x="478" y="281"></text></g>
+      <text x="404" y="201">ESP32</text>
+    </svg>
+    <div>
+      <h2 id="h-project">SunSip, a solar-powered water filter</h2>
+      <p class="lede">A group project. The unit filters water, checks it, and heats it before you drink it. My part is the ESP32: the code that runs the cycle, and the dashboard on your phone.</p>
+      <ol>
+        <li><button type="button">The pump pushes raw water through wool, carbon, sand and gravel.</button></li>
+        <li><button type="button">Two sensors read how clear the water is, and its pH.</button></li>
+        <li><button type="button">Still cloudy? Valve A sends it back through the filter.</button></li>
+        <li><button type="button">Clear? Valve B opens and the heating chamber fills up.</button></li>
+        <li><button type="button">The heater holds the water at 70 °C for three minutes.</button></li>
+        <li><button type="button">It cools to 42 °C, and a buzzer says that it is ready.</button></li>
+      </ol>
+      <p class="aside">The solar panel and its battery run the pump, the valves and the sensors. The heater needs more power than they can give, so it plugs into the wall.</p>
+    </div>
+  </figure>
+</section>
+
+<section class="wrap band kit" aria-labelledby="h-skills">
+  <div>
+    <h2 id="h-skills">Skills for Claude</h2>
+    <p class="lede">A skill is a small folder that teaches Claude to do one job well. These six run real calculations, so the numbers are worked out and not guessed.</p>
+    <div class="acts"><a class="btn" href="skills.html">See what they do</a></div>
+  </div>
+  <ul>
+    <li><a href="skills.html#steam-tables"><h3>Steam tables</h3><p>Enthalpy, entropy and boiling points of water and steam.</p></a></li>
+    <li><a href="skills.html#pipe-sizing"><h3>Pipe sizing</h3><p>Compares pipe sizes by pressure loss, pump power and yearly energy.</p></a></li>
+    <li><a href="skills.html#heat-exchanger"><h3>Heat exchanger</h3><p>Finds the area you need, or what an existing one will do.</p></a></li>
+    <li><a href="skills.html#mccabe-thiele"><h3>McCabe–Thiele</h3><p>Designs a distillation column and draws the diagram.</p></a></li>
+    <li><a href="skills.html#pid-tuning"><h3>PID tuning</h3><p>Turns a step test into controller settings and tries them out.</p></a></li>
+    <li><a href="skills.html#worked-solution"><h3>Worked solution</h3><p>Writes a calculation step by step, in English and Chinese, with checked units.</p></a></li>
+  </ul>
+</section>
+
+<section class="calcs band" aria-labelledby="h-calcs">
+  <div class="wrap">
+    <h2 id="h-calcs">14 calculators</h2>
+    <ul>
+      <li><a href="tools.html#steam">Steam tables</a></li>
+      <li><a href="tools.html#pipe">Pipe pressure drop</a></li>
+      <li><a href="tools.html#reynolds">Reynolds number</a></li>
+      <li><a href="tools.html#lmtd">LMTD</a></li>
+      <li><a href="tools.html#ntu">Effectiveness–NTU</a></li>
+      <li><a href="tools.html#resist">Thermal resistance</a></li>
+      <li><a href="tools.html#gas">Ideal gas law</a></li>
+      <li><a href="tools.html#root">Root finding</a></li>
+      <li><a href="tools.html#integ">Integration</a></li>
+      <li><a href="tools.html#ode">ODE solver</a></li>
+      <li><a href="tools.html#linsys">Linear systems</a></li>
+      <li><a href="tools.html#units">Unit converter</a></li>
+      <li><a href="tools.html#stats">Statistics</a></li>
+      <li><a href="tools.html#regress">Linear regression</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><h2>Say hello</h2><p>You can find me on GitHub as <a href="https://github.com/StewartCai">@StewartCai</a>.</p></div>
+  <p>© <span id="year">2026</span> Stewart Cai. Code on <a href="https://github.com/StewartCai/stewartcai.github.io">GitHub</a>.</p>
+</div></footer>
+
+<script src="assets/flow.js"></script>
+<script src="assets/lab.js"></script>
+<script src="assets/sim-flow.js"></script>
+<script src="assets/sim-heat.js"></script>
+<script src="assets/sim-column.js"></script>
+<script src="assets/sim-tank.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

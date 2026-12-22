@@ -1,0 +1,14 @@
+{
+  "name": "stewartcai",
+  "description": "Skills for engineering students, by Stewart Cai",
+  "owner": {
+    "name": "Stewart Cai"
+  },
+  "plugins": [
+    {
+      "name": "chem-eng-kit",
+      "source": "./plugins/chem-eng-kit",
+      "description": "Steam tables, pipe sizing, heat exchangers, distillation, PID tuning and worked solutions with checked units"
+    }
+  ]
+}

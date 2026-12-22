@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulations | Stewart Cai</title>
+<meta name="description" content="Four engineering simulations that run in the browser: flow past an obstacle, heat conduction, a distillation column and tank level control.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/sims.css">
+</head>
+<body>
+<nav class="top" aria-label="Site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="full">Stewart Cai</span><span class="short">Home</span></a>
+  <a href="lab.html" aria-current="page">Simulations</a>
+  <a href="tools.html">Calculators</a>
+  <a href="skills.html">Skills</a>
+  <a href="index.html#project">Project</a>
+</div></nav>
+
+<nav class="tabs" aria-label="Choose a simulation"><div class="wrap">
+  <a href="#flow">Flow past anything</a>
+  <a href="#heat">Same heat, two materials</a>
+  <a href="#column">Distillation column</a>
+  <a href="#tank">Hold the level</a>
+</div></nav>
+
+<main>
+
+<section class="sim" id="sim-flow">
+  <div class="wrap head">
+    <h1>Flow past anything</h1>
+    <p class="lede">A small water tunnel. Pick an obstacle or draw your own, then drag through the water to stir it.</p>
+  </div>
+  <div data-sim="flow"></div>
+  <div class="wrap">
+    <div class="tries"><p>Try this</p><div class="acts">
+      <button type="button" data-set='{"shape":"cylinder","re":30,"view":"dye"}'>Re 30: the wake stays calm</button>
+      <button type="button" data-set='{"shape":"cylinder","re":100,"view":"spin"}'>Re 100: a vortex street</button>
+      <button type="button" data-set='{"shape":"wing","re":600,"view":"dye"}'>Stall a wing</button>
+      <button type="button" data-set='{"shape":"bank","re":150,"view":"speed"}'>Push water through a tube bank</button>
+    </div></div>
+    <div class="panel"></div>
+    <div class="notes">
+      <div><h3>What to look for</h3>
+        <p>Water runs from left to right. Behind the obstacle it cannot turn the corner, so it rolls up into eddies.</p>
+        <p>Above a Reynolds number of about 47, a cylinder lets these eddies go in turn, one side and then the other. The beat is very regular. The Strouhal number is that beat without units.</p></div>
+      <div><h3>The equations</h3>
+        <p class="eq"><i>Re</i> = <span class="frac"><span><i>ρVD</i></span><span><i>μ</i></span></span></p>
+        <p class="eq"><i>St</i> = <span class="frac"><span><i>f D</i></span><span><i>V</i></span></span> &emsp; <i>C<sub>D</sub></i> = <span class="frac"><span>2<i>F</i></span><span><i>ρV</i><sup>2</sup><i>D</i></span></span></p>
+        <p>The water is solved with the lattice Boltzmann method. Packets of fluid hop between the cells of a grid and collide, thousands of times a second.</p></div>
+      <div><h3>How it was checked</h3>
+        <p>At a Reynolds number of 100 the cylinder sheds at a Strouhal number of 0.17 and feels a drag coefficient of 1.6. Published values for open water are about 0.165 and 1.35.</p>
+        <p>The drag is high because the tunnel is only eight cylinders wide and the water has to squeeze past. In a tunnel three times as wide the same code gives 0.16 and 1.45.</p>
+        <p>A real wake turns three-dimensional above a Reynolds number of about 190. This tunnel is flat, so above that it gives a picture and not data.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="sim-heat" hidden>
+  <div class="wrap head">
+    <h1>Same heat, two materials</h1>
+    <p class="lede">Two plates, 20 cm long, start at 20 °C. Their left edges jump to 100 °C at the same moment. Drag the dashed line to move the probe.</p>
+  </div>
+  <div data-sim="heat"></div>
+  <div class="wrap">
+    <div class="tries"><p>Try this</p><div class="acts">
+      <button type="button" data-set='{"mats":["copper","steel"],"scene":"wall","speed":4}'>Copper against carbon steel</button>
+      <button type="button" data-set='{"mats":["steel","stainless"],"scene":"wall","speed":25}'>Two steels that look the same</button>
+      <button type="button" data-set='{"mats":["glass","brick"],"scene":"wall","speed":400}'>Glass against brick, in minutes</button>
+      <button type="button" data-set='{"scene":"rod","mats":["copper","steel"],"speed":2}'>Heat them with your pointer</button>
+    </div></div>
+    <div class="panel"></div>
+    <div class="notes">
+      <div><h3>What to look for</h3>
+        <p>Each thin line is a step of 10 °C. In the better conductor the lines run ahead and spread out.</p>
+        <p>Heat travels with the square root of time. To get twice as far it needs four times as long. The speed depends on the diffusivity <i class="sym">α</i>, so density and heat capacity matter as much as conductivity.</p></div>
+      <div><h3>The equations</h3>
+        <p class="eq"><span class="frac"><span>∂<i>T</i></span><span>∂<i>t</i></span></span> = <i>α</i> ( <span class="frac"><span>∂<sup>2</sup><i>T</i></span><span>∂<i>x</i><sup>2</sup></span></span> + <span class="frac"><span>∂<sup>2</sup><i>T</i></span><span>∂<i>y</i><sup>2</sup></span></span> )</p>
+        <p class="eq"><i>α</i> = <span class="frac"><span><i>k</i></span><span><i>ρ c<sub>p</sub></i></span></span></p>
+        <p class="eq"><span class="frac"><span><i>T</i> − <i>T<sub>i</sub></i></span><span><i>T<sub>s</sub></i> − <i>T<sub>i</sub></i></span></span> = erfc ( <span class="frac"><span><i>x</i></span><span>2 √(<i>αt</i>)</span></span> )</p>
+        <p>The plates are solved with explicit finite differences. The second equation is the exact answer for a very long plate.</p></div>
+      <div><h3>How it was checked</h3>
+        <p>The probe shows the simulated and the exact temperature next to each other. They stay within 0.5 °C until the heat reaches the far edge. After that the plate is too short for the formula, and the page says so.</p>
+        <p>Material data are rounded room-temperature values from heat transfer tables.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="sim-column" hidden>
+  <div class="wrap head">
+    <h1>Distillation column</h1>
+    <p class="lede">Drag the three circles to set what goes in and what must come out. The staircase shows how many stages the column needs.</p>
+  </div>
+  <div data-sim="column"></div>
+  <div class="wrap">
+    <div class="tries"><p>Try this</p><div class="acts">
+      <button type="button" data-set='{"a":2.5,"z":0.45,"xD":0.95,"xB":0.05,"q":1,"m":1.4}'>A normal column</button>
+      <button type="button" data-set='{"m":1.05}'>Save steam: stay near the minimum reflux</button>
+      <button type="button" data-set='{"a":1.3,"z":0.5,"xD":0.95,"xB":0.05,"q":1,"m":1.3}'>Two liquids that hardly want to part</button>
+      <button type="button" data-set='{"q":0}'>Feed it vapour</button>
+    </div></div>
+    <div class="panel"></div>
+    <div class="notes">
+      <div><h3>What to look for</h3>
+        <p>Each orange step is one ideal stage. The last one is the reboiler.</p>
+        <p>More reflux pulls the operating lines away from the curve. The steps get bigger, so the column gets shorter, but the reboiler has to boil more. Real trays never reach equilibrium, so a real column needs more of them.</p></div>
+      <div><h3>The equations</h3>
+        <p class="eq"><i>y</i> = <span class="frac"><span><i>αx</i></span><span>1 + (<i>α</i> − 1)<i>x</i></span></span></p>
+        <p class="eq"><i>y</i> = <span class="frac"><span><i>R</i></span><span><i>R</i> + 1</span></span> <i>x</i> + <span class="frac"><span><i>x<sub>D</sub></i></span><span><i>R</i> + 1</span></span></p>
+        <p class="eq"><i>N</i><sub>min</sub> = <span class="frac"><span>ln [ <i>x<sub>D</sub></i> (1 − <i>x<sub>B</sub></i>) / ( (1 − <i>x<sub>D</sub></i>) <i>x<sub>B</sub></i> ) ]</span><span>ln <i>α</i></span></span></p>
+        <p>These are the McCabe–Thiele method for the steps and the Fenske equation for the fewest possible stages.</p></div>
+      <div><h3>How it was checked</h3>
+        <p>Six columns were solved a second way, tray by tray with component balances. The number of stages and the feed stage matched every time.</p>
+        <p>The minimum reflux was compared with Underwood's equations and agreed to six decimals. The method assumes a constant relative volatility and equal molar flows on every tray.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="sim-tank" hidden>
+  <div class="wrap head">
+    <h1>Hold the level</h1>
+    <p class="lede">Keep the water on the dashed line while the target moves and somebody opens a second drain. Tune the controller, or take the valve yourself.</p>
+  </div>
+  <div data-sim="tank"></div>
+  <div class="wrap">
+    <div class="tries"><p>Try this</p><div class="acts">
+      <button type="button" data-set='{"mode":"you"}'>Play against the controller</button>
+      <button type="button" data-set='{"mode":"pid","Kp":3,"Ti":60,"Td":4}'>A sensible tuning</button>
+      <button type="button" data-set='{"mode":"pid","Kp":20,"Ti":60,"Td":0}'>Too much gain: the valve hunts</button>
+      <button type="button" data-set='{"mode":"pid","Kp":1,"Ti":2000,"Td":0}'>Almost no integral: it never quite arrives</button>
+    </div></div>
+    <div class="panel"></div>
+    <div class="notes">
+      <div><h3>What to look for</h3>
+        <p>The valve moves slowly and the pipe adds a delay of 8 seconds. You always see the effect of a move late, so it is easy to overshoot.</p>
+        <p>The proportional part reacts to the error now. The integral part removes what is left over. The derivative part brakes when the level moves fast.</p></div>
+      <div><h3>The equations</h3>
+        <p class="eq"><i>A</i> <span class="frac"><span>d<i>h</i></span><span>d<i>t</i></span></span> = <i>q</i><sub>in</sub> − <i>C<sub>d</sub> a</i> √(2<i>gh</i>)</p>
+        <p class="eq"><i>u</i> = <i>K<sub>p</sub></i> ( <i>e</i> + <span class="frac"><span>1</span><span><i>T<sub>i</sub></i></span></span> ∫ <i>e</i> d<i>t</i> − <i>T<sub>d</sub></i> <span class="frac"><span>d<i>h</i></span><span>d<i>t</i></span></span> )</p>
+        <p>LT is the level transmitter and LC the level controller, as on a plant drawing. When you take over it becomes HC, a hand controller.</p></div>
+      <div><h3>How it was checked</h3>
+        <p>With the valve shut, the tank must drain along the exact curve for an open tank. Starting from 1 m, after 100 seconds the simulation and the formula both give 0.314 m.</p>
+        <p>The tank is 2 m high with a floor of 1 m². The clock runs twelve times faster than real time.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><h2>More to use</h2><p>The <a href="tools.html">calculators</a> cover the same topics when you need a number and not a picture.</p></div>
+  <p>© <span id="year">2026</span> Stewart Cai. Code on <a href="https://github.com/StewartCai/stewartcai.github.io">GitHub</a>.</p>
+</div></footer>
+
+<script src="assets/flow.js"></script>
+<script src="assets/lab.js"></script>
+<script src="assets/sim-flow.js"></script>
+<script src="assets/sim-heat.js"></script>
+<script src="assets/sim-column.js"></script>
+<script src="assets/sim-tank.js"></script>
+<script>
+(function () {
+  "use strict";
+  var names = ["flow", "heat", "column", "tank"], tabs = document.querySelectorAll(".tabs a");
+  function show() {
+    var id = location.hash.slice(1); if (names.indexOf(id) < 0) id = names[0];
+    names.forEach(function (n) { document.getElementById("sim-" + n).hidden = n !== id; });
+    tabs.forEach(function (a) { if (a.hash === "#" + id) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); } else a.removeAttribute("aria-current"); });
+    var s = document.getElementById("sim-" + id); document.title = s.querySelector("h1").textContent + " | Stewart Cai";
+    Lab.open(s.querySelector("[data-sim]"), s.querySelector(".panel"));
+  }
+  // the walls and the dye are built once the fonts are in, because the canvases also carry text
+  var ready = document.fonts && document.fonts.load ? Promise.race([document.fonts.load("700 16px Commissioner"), new Promise(function (r) { setTimeout(r, 1500); })]) : Promise.resolve();
+  ready.then(show, show);
+  window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); });
+  document.querySelectorAll("[data-set]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var stage = b.closest(".sim").querySelector("[data-sim]"); stage.preset(JSON.parse(b.dataset.set));
+      if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "center" });
+    });
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

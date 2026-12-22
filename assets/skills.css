@@ -1,0 +1,62 @@
+.open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px clamp(32px, 6vw, 96px); align-items: end; padding-block: clamp(28px, 4vw, 60px) clamp(28px, 4vw, 56px); }
+.open h1 { font-size: clamp(40px, 6.4vw, 84px); line-height: .98; }
+.open .lede { margin: 0 0 8px; }
+.skill { padding-block: clamp(44px, 6vw, 84px); }
+.skill.cop { background: var(--wash-cop); --line: light-dark(#bcdff5, #24507a); }
+.skill.dic { background: var(--wash-dic); --line: light-dark(#f7d3ba, #6b3a22); }
+.skill.perm { background: var(--wash-perm); --line: light-dark(#efc3dd, #652a5b); }
+.skill .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 6vw, 96px); align-items: center; }
+.skill .say { grid-column: 1; grid-row: 1; align-self: end; }
+.skill .chk { grid-column: 1; grid-row: 2; align-self: start; }
+.skill figure { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.skill:nth-of-type(even) .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.skill:nth-of-type(even) .say, .skill:nth-of-type(even) .chk { grid-column: 2; }
+.skill:nth-of-type(even) figure { grid-column: 1; }
+.skill h2 { margin-bottom: 14px; }
+.skill blockquote { margin: 0 0 24px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.42; font-weight: 600; border-left: 5px solid var(--dic); padding-left: 18px; max-width: 44ch; }
+.skill .acts { gap: 12px 22px; }
+.skill .acts a:not(.btn) { padding-block: 10px; }
+.skill .chk { color: var(--soft); font-size: 15px; margin: 6px 0 0; max-width: 52ch; }
+.skill .chk::before { content: "Checked. "; color: var(--ink); font-weight: 700; }
+.skill figcaption { font-size: 17px; margin-top: 14px; max-width: 56ch; }
+.skill svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
+.skill .slim { display: none; }
+#mccabe-thiele svg.wide { max-width: 560px; }
+
+.sizes { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.sizes th, .sizes td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+.sizes thead th { font-size: 15px; font-weight: 600; vertical-align: bottom; border-bottom: 3px solid var(--ink); }
+.sizes tbody th { font-size: 22px; font-weight: 800; }
+.sizes td:last-child { width: 46%; padding-right: 0; white-space: nowrap; }
+.sizes .run { display: flex; align-items: center; gap: 10px; }
+.sizes .bar { flex: none; height: 24px; width: calc((100% - 46px) * var(--f)); background: var(--cop); }
+.sizes .best th, .sizes .best td { font-weight: 800; }
+.sizes .best .bar { background: var(--dic); }
+
+.paper { background: var(--paper); padding: clamp(22px, 3.4vw, 46px); }
+.paper .t { font-weight: 800; font-size: 22px; margin-bottom: 16px; }
+.paper .eq { font-size: clamp(20px, 2vw, 25px); }
+.boxed { border: 2px solid var(--ink); padding: 6px 14px; display: inline-block; }
+.paper .ok { margin: 20px 0 0; }
+.paper code { display: block; background: var(--tint); padding: 10px 14px; font-size: 14px; overflow-wrap: anywhere; }
+
+.get { background: var(--band-cop); color: #fff; padding-block: clamp(48px, 7vw, 92px); }
+.get h2, .get h3 { color: #fff; }
+.ways { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 34px clamp(32px, 6vw, 96px); margin-top: 28px; }
+.ways ol { margin: 12px 0 0; padding-left: 1.3em; }
+.ways li { margin-bottom: 8px; padding-left: 4px; }
+.code { display: flex; align-items: flex-start; gap: 12px; background: #0f0514; color: #fff; margin: 14px 0 16px; padding: 14px 12px 14px 20px; }
+.code code { flex: 1; font-size: 15px; line-height: 1.5; padding-block: 8px; }
+.code span { display: block; padding-left: 1.6em; text-indent: -1.6em; overflow-wrap: anywhere; }
+.code span + span { margin-top: 8px; }
+.code button { flex: none; font: 650 15px/1 var(--sans); color: #0f0514; background: #fff; border: 0; border-radius: 3px; padding: 12px 14px; min-height: 44px; min-width: 74px; cursor: pointer; }
+.code button:hover { background: #ffab6b; }
+@media (max-width: 860px) {
+  .open, .ways, .skill .wrap, .skill:nth-of-type(even) .wrap { grid-template-columns: 1fr; }
+  .skill .say, .skill figure, .skill .chk, .skill:nth-of-type(even) .say, .skill:nth-of-type(even) figure, .skill:nth-of-type(even) .chk { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .skill .slim { display: block; } .skill .wide { display: none; }
+  .sizes td:last-child { width: 40%; } .sizes th, .sizes td { padding-right: 8px; } .sizes thead th { font-size: 14px; } .sizes tbody th { font-size: 18px; }
+  .code { flex-direction: column; padding: 12px 16px 16px; }
+}
