@@ -61,7 +61,7 @@
     function draw() {
       if (!cv) return;
       g = cv.ctx; layout();
-      var P = Lab.palette(), ink = Lab.css(P.ink), soft = Lab.css(P.soft), ln = Lab.css(P.line), perm = Lab.css(P.perm), cop = Lab.css(P.cop), dic = Lab.css(P.dic), i, e = [];
+      var P = Lab.palette(), ink = Lab.css(P.ink), soft = Lab.css(P.soft), ln = Lab.css(P.line), nic = Lab.css(P.nic), cop = Lab.css(P.cop), dic = Lab.css(P.dic), i, e = [];
       g.clearRect(0, 0, cv.w, cv.h); g.lineJoin = "round"; g.lineCap = "round";
       // area under the steps, so the staircase reads as one shape
       g.fillStyle = Lab.css(P.dic, P.dark ? 0.24 : 0.16); g.beginPath();
@@ -78,21 +78,21 @@
       for (i = 0; i <= 80; i++) e.push([i / 80, r.eq(i / 80)]);
       line(e, ink, mini ? 2.5 : 3);
       line([[p.z, p.z], [r.xp, r.yp]], soft, 1.5, [4, 4]);
-      line([[p.xD, p.xD], [r.xi, r.yi]], perm, 3); line([[r.xi, r.yi], [p.xB, p.xB]], cop, 3);
+      line([[p.xD, p.xD], [r.xi, r.yi]], nic, 3); line([[r.xi, r.yi], [p.xB, p.xB]], cop, 3);
       line(r.pts, dic, mini ? 2.2 : 2.4);
       if (mini) return;
-      [["xB", p.xB, cop], ["z", p.z, ink], ["xD", p.xD, perm]].forEach(function (h) {
+      [["xB", p.xB, cop], ["z", p.z, ink], ["xD", p.xD, nic]].forEach(function (h) {
         g.fillStyle = Lab.css(P.paper); g.strokeStyle = h[2]; g.lineWidth = 4; g.beginPath(); g.arc(X(h[1]), Y(h[1]), grab === h[0] ? 11 : 9, 0, 7); g.fill(); g.stroke();
       });
       g.font = Lab.font(14, 700); g.textAlign = "left"; g.textBaseline = "middle";
-      [["bottoms", p.xB, cop], ["feed", p.z, ink], ["distillate", p.xD, perm]].forEach(function (h) { g.fillStyle = h[2]; var tight = h[1] > 0.84; g.textAlign = tight ? "right" : "left"; g.fillText(h[0], tight ? X(1) - 8 : X(h[1]) + 14, Math.min(Y(h[1]) + (tight ? 58 : 12), Y(0) - 11)); });
+      [["bottoms", p.xB, cop], ["feed", p.z, ink], ["distillate", p.xD, nic]].forEach(function (h) { g.fillStyle = h[2]; var tight = h[1] > 0.84; g.textAlign = tight ? "right" : "left"; g.fillText(h[0], tight ? X(1) - 8 : X(h[1]) + 14, Math.min(Y(h[1]) + (tight ? 58 : 12), Y(0) - 11)); });
       if (geo.col) { column(P); chart(P); }
     }
 
     // the column itself: one tray per ideal stage, coloured by what is boiling on it
     function column(P) {
       var c = geo.col, n = Math.max(1, r.n - 1), i, x = c.x, y = c.y + 34, w = c.w, h = c.h - 68, ink = Lab.css(P.ink), th = h / n, shown = Math.min(n, 60);
-      function shade(v) { return Lab.css(Lab.mix(P.cop, P.perm, clamp(v, 0, 1)), 0.9); }
+      function shade(v) { return Lab.css(Lab.mix(P.cop, P.nic, clamp(v, 0, 1)), 0.9); }
       var xs = r.pts.filter(function (q, k) { return k % 2 === 1; }).map(function (q) { return q[0]; });
       g.save(); g.beginPath(); round(x, y - 14, w, h + 28, 26); g.clip();
       g.fillStyle = Lab.css(P.tint); g.fillRect(x, y - 14, w, h + 28);

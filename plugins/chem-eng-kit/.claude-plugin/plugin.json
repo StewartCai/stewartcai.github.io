@@ -1,6 +1,6 @@
 {
   "name": "chem-eng-kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Steam tables, pipe sizing, heat exchangers, distillation, PID tuning and worked solutions with checked units",
   "author": {
     "name": "Stewart Cai",

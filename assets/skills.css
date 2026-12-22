@@ -4,7 +4,7 @@
 .skill { padding-block: clamp(44px, 6vw, 84px); }
 .skill.cop { background: var(--wash-cop); --line: light-dark(#bcdff5, #24507a); }
 .skill.dic { background: var(--wash-dic); --line: light-dark(#f7d3ba, #6b3a22); }
-.skill.perm { background: var(--wash-perm); --line: light-dark(#efc3dd, #652a5b); }
+.skill.nic { background: var(--wash-nic); --line: light-dark(#b5dfd0, #2a5f50); --soft: light-dark(#47645a, #b4d3c7); }
 .skill .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 6vw, 96px); align-items: center; }
 .skill .say { grid-column: 1; grid-row: 1; align-self: end; }
 .skill .chk { grid-column: 1; grid-row: 2; align-self: start; }

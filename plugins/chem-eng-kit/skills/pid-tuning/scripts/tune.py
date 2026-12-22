@@ -241,7 +241,7 @@ def panel(o, box, xs, series, title, xlabel):
 
 
 def svg(test, model, runs, W=660):
-    ink, perm, cop, dic = "#24112b", "#8e1460", "#0c86d0", "#f26a1b"
+    ink, cop, dic = "#24112b", "#0c86d0", "#f26a1b"
     w, h = W - 84, round(min(232, 0.6 * W))
     tall = h + (98 if W > 480 else 118)
     H = tall * (2 if test else 1)
@@ -250,7 +250,7 @@ def svg(test, model, runs, W=660):
         t, _, y = test
         panel(o, (62, 36, w, h), t, [(y, cop, 1.6, "measured", ""), (model["fitted"], dic, 3, "model", "")], "Step test", "time")
     xs = runs[0][1][0]
-    panel(o, (62, H - tall + 36, w, h), xs, [([1.0] * len(xs), ink, 1.2, "target", "5 4")] + [(r[1][1], c, 3 if k == 0 else 2, r[0], "") for k, (r, c) in enumerate(zip(runs, (perm, cop)))],
+    panel(o, (62, H - tall + 36, w, h), xs, [([1.0] * len(xs), ink, 1.2, "target", "5 4")] + [(r[1][1], c, 3 if k == 0 else 2, r[0], "") for k, (r, c) in enumerate(zip(runs, (dic, cop)))],
           "Target step, then a disturbance halfway", "time")
     return "\n".join(o + ["</svg>"])
 

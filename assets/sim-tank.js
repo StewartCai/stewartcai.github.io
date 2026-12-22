@@ -91,15 +91,15 @@
         g.setLineDash([5, 5]); g.lineWidth = 2; g.beginPath(); g.moveTo(cx, my - 20); g.lineTo(cx, cy + 20); g.moveTo(cx - 20, cy); g.lineTo(bx, cy); g.lineTo(bx, iy - 4); g.moveTo(cx - 20, my); g.lineTo(tx + tw, my); g.stroke(); g.setLineDash([]);
         bubble(cx, cy, mode === "you" ? "HC" : "LC", P); bubble(cx, my, "LT", P);
         g.font = Lab.font(13, 600); g.fillStyle = ink; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillText(Math.round(100 * s.u) + " %", bx, iy + bs + 16);
-        if (open2) { g.fillStyle = Lab.css(P.perm); g.textAlign = "left"; g.font = Lab.font(14, 700); g.fillText("Second drain open", tx + tw - 40, ty + th + 44); }
+        if (open2) { g.fillStyle = Lab.css(P.nic); g.textAlign = "left"; g.font = Lab.font(14, 700); g.fillText("Second drain open", tx + tw - 40, ty + th + 44); }
       }
       // trend
       var b = mini ? { x: tx + tw + w * 0.1, y: h * 0.26, w: w * 0.92 - (tx + tw + w * 0.1), h: h * 0.6 } : mid ? { x: tx + tw + 140, y: h * 0.16, w: w - (tx + tw + 140) - Math.max(30, w * 0.05), h: h * 0.64 } : { x: 46, y: h * 0.62, w: w - 76, h: h * 0.27 };
       function X(v) { return b.x + v / END * b.w; } function Y(v) { return b.y + b.h - v / TOP * b.h; }
       g.strokeStyle = Lab.css(P.ink, 0.16); g.lineWidth = 1; for (i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(b.x, b.y + b.h * i / 4); g.lineTo(b.x + b.w, b.y + b.h * i / 4); g.stroke(); }
-      if (!mini) { g.fillStyle = Lab.css(P.perm, 0.12); g.fillRect(X(300), b.y, X(430) - X(300), b.h); }
+      if (!mini) { g.fillStyle = Lab.css(P.nic, 0.12); g.fillRect(X(300), b.y, X(430) - X(300), b.h); }
       var tr = mode === "you" ? (hand ? hand.trace : []) : run.trace;
-      stroke(tr.map(function (q) { return [X(q[0]), b.y + b.h - q[2] * b.h]; }), Lab.css(P.perm, mini ? 0.6 : 0.75), mini ? 1.5 : 2);
+      stroke(tr.map(function (q) { return [X(q[0]), b.y + b.h - q[2] * b.h]; }), Lab.css(P.nic, mini ? 0.6 : 0.75), mini ? 1.5 : 2);
       stroke([[0, 1], [150, 1], [150, 1.4], [520, 1.4], [520, 0.8], [END, 0.8]].map(function (q) { return [X(q[0]), Y(q[1])]; }), Lab.css(P.dic), 3, [8, 6]);
       if (mode === "you") stroke(run.trace.map(function (q) { return [X(q[0]), Y(q[1])]; }), Lab.css(P.cop, 0.28), 3);
       stroke(tr.map(function (q) { return [X(q[0]), Y(q[1])]; }), Lab.css(P.cop), mini ? 3 : 3.5);
@@ -107,8 +107,8 @@
       if (!mini) {
         g.fillStyle = Lab.css(P.soft); g.font = Lab.font(13); g.textAlign = "right"; g.textBaseline = "middle"; [0, 0.5, 1, 1.5, 2].forEach(function (v) { g.fillText(v.toFixed(1), b.x - 8, Y(v)); });
         g.textAlign = "center"; g.textBaseline = "top"; [0, 180, 360, 540, 720].forEach(function (v) { g.fillText(v / 60, X(v), b.y + b.h + 7); }); g.textAlign = "right"; g.fillText("minutes", b.x + b.w, b.y + b.h + 25);
-        g.textAlign = "left"; g.textBaseline = "alphabetic"; g.font = Lab.font(14, 700); var lx = b.x; [["Level, m", P.cop], ["target", P.dic], ["valve", P.perm]].forEach(function (q) { g.fillStyle = Lab.css(q[1]); g.fillText(q[0], lx, b.y - 14); lx += g.measureText(q[0]).width + 18; });
-        g.textAlign = "center"; g.font = Lab.font(13, 600); g.fillStyle = Lab.css(P.perm); if (b.w > 420) g.fillText("second drain open", (X(300) + X(430)) / 2, b.y + b.h - 10);
+        g.textAlign = "left"; g.textBaseline = "alphabetic"; g.font = Lab.font(14, 700); var lx = b.x; [["Level, m", P.cop], ["target", P.dic], ["valve", P.nic]].forEach(function (q) { g.fillStyle = Lab.css(q[1]); g.fillText(q[0], lx, b.y - 14); lx += g.measureText(q[0]).width + 18; });
+        g.textAlign = "center"; g.font = Lab.font(13, 600); g.fillStyle = Lab.css(P.nic); if (b.w > 420) g.fillText("second drain open", (X(300) + X(430)) / 2, b.y + b.h - 10);
         if (mode === "you" && (!hand || hand.over)) { g.fillStyle = Lab.css(P.paper, 0.9); g.fillRect(b.x + 1, b.y + b.h * 0.34, b.w, b.h * 0.3); g.fillStyle = ink; g.font = Lab.font(clamp(b.w / 26, 14, 20), 700); g.textBaseline = "middle"; wrap(hand ? msg : "Press Start, then keep the blue line on the orange one.", b.x + b.w / 2, b.y + b.h * 0.49, b.w - 24); }
       }
       function stroke(q, c, W, dash) { if (q.length < 2) return; g.strokeStyle = c; g.lineWidth = W; g.setLineDash(dash || []); g.beginPath(); q.forEach(function (a, j) { g[j ? "lineTo" : "moveTo"](a[0], a[1]); }); g.stroke(); g.setLineDash([]); }

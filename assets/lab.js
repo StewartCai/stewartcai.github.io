@@ -18,7 +18,7 @@
   Lab.palette = function () {
     if (!pal) {
       pal = {};
-      ["paper", "ink", "soft", "line", "tint", "perm", "cop", "dic"].forEach(function (n) { pal[n] = Lab.colour(n); });
+      ["paper", "ink", "soft", "line", "tint", "nic", "cop", "dic", "hot"].forEach(function (n) { pal[n] = Lab.colour(n); });
       pal.dark = pal.paper[0] + pal.paper[1] + pal.paper[2] < 380;
     }
     return pal;

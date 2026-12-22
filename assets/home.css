@@ -28,14 +28,14 @@
 @media (max-width: 860px) { .plates .plate { grid-column: 1 / -1; } .plate [data-mini] { height: 58vw; max-height: 340px; } }
 
 /* ---- project ---- */
-.project { background: var(--band-perm); color: #fff; --link: #ffc9e6; }
+.project { background: var(--band-nic); color: #fff; --link: #b7ead9; }
 .project h2 { color: #fff; max-width: 15ch; }
-.project .lede { color: #ffdff0; }
+.project .lede { color: #dcf5ec; }
 .cycle { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 36px clamp(32px, 6vw, 90px); align-items: center; margin-block: 0; }
 .cycle svg { width: 100%; height: auto; max-height: 720px; display: block; }
 .cycle ol { list-style: none; margin: 26px 0 0; padding: 0; counter-reset: s; border-top: 1px solid rgba(255, 255, 255, .28); }
 .cycle li { counter-increment: s; border-bottom: 1px solid rgba(255, 255, 255, .28); }
-.cycle li button { font: 400 17px/1.4 var(--sans); color: #ffdff0; background: none; border: 0; width: 100%; text-align: left; display: grid; grid-template-columns: 34px 1fr; padding: 11px 0; min-height: 46px; cursor: pointer; }
+.cycle li button { font: 400 17px/1.4 var(--sans); color: #dcf5ec; background: none; border: 0; width: 100%; text-align: left; display: grid; grid-template-columns: 34px 1fr; padding: 11px 0; min-height: 46px; cursor: pointer; }
 .cycle li button::before { content: counter(s); font-weight: 850; font-size: 20px; line-height: 1.2; }
 .cycle li button:hover { color: #fff; }
 .cycle li button[aria-current] { color: #fff; font-weight: 650; }
@@ -43,17 +43,17 @@
 @media (max-width: 860px) { .cycle { grid-template-columns: 1fr; } .cycle svg { max-width: 460px; margin-inline: auto; } }
 /* the drawing */
 .pfd .ln { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.pfd .sig { fill: none; stroke: #ffc9e6; stroke-width: 2; stroke-dasharray: 3 6; stroke-linecap: round; }
+.pfd .sig { fill: none; stroke: #b7ead9; stroke-width: 2; stroke-dasharray: 3 6; stroke-linecap: round; }
 .pfd text { font: 600 17px var(--sans); fill: #fff; }
 .pfd .run { fill: none; stroke: transparent; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 17; }
-.pfd .shell { fill: #6d0d4a; stroke: #fff; stroke-width: 3; }
+.pfd .shell { fill: #0c4437; stroke: #fff; stroke-width: 3; }
 .pfd .liq { fill: #8fd6ff; opacity: 0; transition: opacity .6s; }
 .pfd .murky { fill: #c79a63; opacity: 0; transition: opacity .6s; }
-.pfd .vlv { fill: #6d0d4a; stroke: #fff; stroke-width: 3; stroke-linejoin: round; transition: fill .3s; }
+.pfd .vlv { fill: #0c4437; stroke: #fff; stroke-width: 3; stroke-linejoin: round; transition: fill .3s; }
 .pfd .hot { stroke: #ffd0b0; stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .35; transition: opacity .4s, stroke .4s; }
-.pfd .screen rect { fill: #24112b; stroke: #fff; stroke-width: 3; }
+.pfd .screen rect { fill: #0b1f1a; stroke: #fff; stroke-width: 3; }
 .pfd .screen text { text-anchor: middle; font-size: 17px; }
-.pfd .screen text + text { font-weight: 500; font-size: 15px; fill: #ffc9e6; }
+.pfd .screen text + text { font-weight: 500; font-size: 15px; fill: #b7ead9; }
 @keyframes run { to { stroke-dashoffset: -38; } }
 .pfd[data-step="1"] .r1, .pfd[data-step="1"] .r2 { stroke: #d9ab70; animation: run .9s linear infinite; }
 .pfd[data-step="1"] .m-top, .pfd[data-step="2"] .m-box, .pfd[data-step="3"] .m-box { opacity: 1; }
@@ -84,4 +84,4 @@
 .calcs li a:hover { text-decoration: underline; text-decoration-color: #ffab6b; text-decoration-thickness: 4px; text-underline-offset: 7px; }
 .sims { padding-block: clamp(20px, 3vw, 40px) clamp(56px, 8vw, 104px); }
 .pfd .probe { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
-.project .aside { color: #ffdff0; font-size: 16px; margin: 22px 0 0; }
+.project .aside { color: #dcf5ec; font-size: 16px; margin: 22px 0 0; }

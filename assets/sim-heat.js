@@ -69,11 +69,11 @@
       plates.forEach(function (p) { p.fill(T0); p.left = scene === "wall" ? HOT : NaN; });
     }
     function colours() {
-      // cold = copper sulfate blue, room temperature = paper, hot = dichromate then permanganate
+      // cold = copper sulfate blue, room temperature = paper, hot = dichromate orange, then glowing
       var P = Lab.palette(), i, t, c; lut = new Uint32Array(2048);          // second half: the same colours, darkened for the 10-degree lines
       for (i = 0; i < 1024; i++) {
         t = COLD + (HOT - COLD) * i / 1023;
-        c = t < T0 ? Lab.mix(P.cop, P.paper, t / T0) : t < 62 ? Lab.mix(P.paper, P.dic, (t - T0) / 42) : Lab.mix(P.dic, P.perm, (t - 62) / 38);
+        c = t < T0 ? Lab.mix(P.cop, P.paper, t / T0) : t < 62 ? Lab.mix(P.paper, P.dic, (t - T0) / 42) : Lab.mix(P.dic, P.hot, (t - 62) / 38);
         lut[i] = 0xff000000 | (c[2] << 16) | (c[1] << 8) | c[0]; c = Lab.mix(c, P.ink, 0.55);
         lut[i + 1024] = 0xff000000 | (c[2] << 16) | (c[1] << 8) | c[0];
       }

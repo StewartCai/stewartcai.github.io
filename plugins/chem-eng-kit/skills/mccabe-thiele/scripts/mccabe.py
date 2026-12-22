@@ -194,7 +194,7 @@ def svg(r, eq, a, W=518):
     L, T = 58, 18
     S = W - L - 20
     X, Y = (lambda x: L + x * S), (lambda y: T + (1 - y) * S)
-    ink, top, low, steps, grid = "#24112b", "#8e1460", "#0c86d0", "#f26a1b", "#e6dbe6"
+    ink, top, low, steps, grid = "#24112b", "#0b7a5e", "#0c86d0", "#f26a1b", "#e6dbe6"
     path = lambda pts: "M" + "L".join(f"{X(x):.1f} {Y(y):.1f}" for x, y in pts)
     xc, yc = crossing(a.z, a.xd, a.q, r["R"])
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S + L + 20} {S + T + 52}" font-family="Commissioner,Segoe UI,Arial,sans-serif" font-size="14" fill="{ink}" role="img" aria-label="McCabe-Thiele diagram with {r["stages"]} ideal stages">',

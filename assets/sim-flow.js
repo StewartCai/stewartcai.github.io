@@ -6,7 +6,7 @@
   /* Paint the dye field into 32-bit pixels.
    * On a light page the inks absorb light (multiply); on a dark page they glow (blend towards the ink). */
   Lab.paintDye = function (dye, out, across) {
-    var P = Lab.palette(), k = [P.perm, P.cop, P.dic], b = P.paper, mx = dye.mx, my = dye.my;
+    var P = Lab.palette(), k = [P.nic, P.cop, P.dic], b = P.paper, mx = dye.mx, my = dye.my;
     var c0 = dye.c[0], c1 = dye.c[1], c2 = dye.c[2], q = [], i, ch;
     for (i = 0; i < 3; i++) for (ch = 0; ch < 3; ch++) q.push(P.dark ? k[i][ch] - b[ch] : 1 - k[i][ch] / 255);
     var q0 = q[0], q1 = q[1], q2 = q[2], q3 = q[3], q4 = q[4], q5 = q[5], q6 = q[6], q7 = q[7], q8 = q[8];
@@ -145,15 +145,15 @@
       if (small.width !== w || small.height !== h || !simg) { small.width = w; small.height = h; simg = sctx.createImageData(w, h); spix = new Uint32Array(simg.data.buffer); }
       if (view === "dye") Lab.paintDye(dye, spix, false);
       else {
-        var W = fl.W, U = fl.ux, V = fl.uy, b = P.paper, hot = P.dic, deep = P.perm, blue = P.cop;
+        var W = fl.W, U = fl.ux, V = fl.uy, b = P.paper, warm = P.dic, hot = P.hot, blue = P.cop;
         for (y = 0; y < NY; y++) for (x = 0; x < NX; x++) {
           k = fl.idx(x, y); var c, s;
           if (view === "spin") {
             s = x && x < NX - 1 ? (V[k + 1] - V[k - 1] - U[k + W] + U[k - W]) * D / fl.u0 / 5 : 0;
-            c = Lab.mix(b, s > 0 ? deep : blue, 1 - Math.exp(-Math.abs(s) * 1.3));
+            c = Lab.mix(b, s > 0 ? warm : blue, 1 - Math.exp(-Math.abs(s) * 1.3));
           } else {
             s = Math.sqrt(U[k] * U[k] + V[k] * V[k]) / fl.u0;
-            c = s < 1 ? Lab.mix(blue, b, s) : s < 1.7 ? Lab.mix(b, hot, (s - 1) / 0.7) : Lab.mix(hot, deep, clamp((s - 1.7) / 0.8, 0, 1));
+            c = s < 1 ? Lab.mix(blue, b, s) : s < 1.7 ? Lab.mix(b, warm, (s - 1) / 0.7) : Lab.mix(warm, hot, clamp((s - 1.7) / 0.8, 0, 1));
           }
           spix[y * NX + x] = 0xff000000 | (c[2] << 16) | (c[1] << 8) | c[0];
         }

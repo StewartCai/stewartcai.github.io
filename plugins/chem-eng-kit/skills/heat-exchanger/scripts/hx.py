@@ -186,7 +186,7 @@ def svg(r, W=640):
     pad = 0.06 * (hi - lo)
     lo, hi = lo - pad, hi + pad
     X, Y = (lambda x: L + x * w), (lambda t: T + (hi - t) / (hi - lo) * h)
-    ink, hot, cold, grid = "#24112b", "#8e1460", "#0c86d0", "#e6dbe6"
+    ink, hot, cold, grid = "#24112b", "#b3260e", "#0c86d0", "#e6dbe6"
     path = lambda k: "M" + "L".join(f"{X(p[0]):.1f} {Y(p[k]):.1f}" for p in pts)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Commissioner,Segoe UI,Arial,sans-serif" font-size="14" fill="{ink}" role="img" aria-label="Temperatures of the two streams along the exchanger">',
          f'<rect width="{W}" height="{H}" fill="#fff"/>',
