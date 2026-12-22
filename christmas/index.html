@@ -1484,6 +1484,18 @@ function view(mirror) { // 主视角，或者冰面倒影的视角
 
 const blend = m => { if (!m) gl.disable(gl.BLEND); else { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); } gl.depthMask(!m); };
 
+// 预热：树出现之前，每一帧先悄悄画一样东西（大小是零，看不见），让显卡提前把着色器编译好。不这样做，点亮的那一下会卡住
+let warmed = -2;                                // 前两帧先让画面出来
+const warmUps = [
+  U => { P.needle.use(U, { uLeafA: S.col.uLeafA, uLeafB: S.col.uLeafB, uSnowy: 0 }); mesh.needle.draw(); },
+  U => { P.ball.use(U); mesh.ball.draw(); }, U => { P.orn.use(U); mesh.orn[0].draw(); },
+  U => { P.bulb.use(U, { uHalo: 0 }); mesh.bulb.draw(); }, U => { P.dust.use(U); mesh.dust.draw(); },
+  U => { P.star.use(U, { uP: S.starPos, uS: 0, uA: 0, uPow: 0 }); mesh.star.draw(); }, U => { P.swirl.use(U, { uAmt: 0 }); mesh.swirl.draw(); },
+  U => { P.fire.use(U, { uP: [0, 9, 0], uC1: [0, 0, 0], uC2: [0, 0, 0], uAge: 99, uLife: 1, uSize: 1, uGrav: 0, uRise: 1, uLag: 0 }); mesh.fire.ball.draw(); },
+  U => { P.trail.use(U, { uFly: [0, 1, -9, 9.5] }); mesh.trail.draw(); }, U => { tex(2, sleigh); P.fly.use(U, { uFly: [0, 1, -9, 9.5], uTex: 2 }); mesh.quad.draw(); },
+  U => { P.wish.use(U, { uP: [0, 0, 0], uQ: [0, 0, 0], uAge: 99, uW: 0 }); mesh.stars.draw(); }, () => setTimeout(() => Au.make(), 60)
+];
+
 function drawScene(U, main) {
   const col = S.col, treeK = (S.sa === 'tree' ? 1 - S.mix : 0) + (S.sb === 'tree' ? S.mix : 0);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); blend(0);
@@ -1540,6 +1552,7 @@ function drawScene(U, main) {
   P.flare.use(U);
   if (S.star > .01) fl(S.starPos, 2.5 + S.burst * 4.5, mulv([1, .72, .36], S.star * (.62 + .10 * sin(S.t * 2.1)) + S.burst * 1.6), 0, S.t * .06);
   if (S.spark[3] > .01) fl(S.spark.slice(0, 3), 1.5 + .12 * sin(S.t * 2.4), mulv([1, .60, .24], min(S.spark[3], 2) * .8), 2, S.t * .25, .1);
+  if (main && warmed < warmUps.length) { if (warmed >= 0 && !show) warmUps[warmed](U); warmed++; }
   if (main) { gl.disable(gl.DEPTH_TEST); P.bokeh.use(U, { uWind: S.wind, uAsp: W / H }); mesh.bokeh.draw(); }
 }
 
@@ -1585,11 +1598,12 @@ const songs = SONGS.map(s => ({
 
 const Au = {
   on: true, song: 0, bar: 0, at: 0, play: false, seen: [],
-  start() {
-    if (this.c) { this.c.resume(); return; }
+  start() { this.make(); this.live = true; this.wake(); },            // 浏览器规定：要等人碰一下，才能出声
+  wake() { if (this.c && this.live) this.c.resume().catch(() => { }); },
+  make() { // 提前把声音算好
+    if (this.c) return;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     let c; try { c = this.c = new AC(); } catch { return; }
-    c.resume();
     const sr = c.sampleRate, R = rng(5);
     // 先算好一个音的波形，弹别的音时只改播放速度，手机也跑得动
     const tine = c.createBuffer(1, sr * 3.2, sr), d = tine.getChannelData(0), f0 = 523.25;
@@ -1609,7 +1623,7 @@ const Au = {
     w.buffer = nb; w.loop = true; wf.type = 'bandpass'; wf.frequency.value = 420; wf.Q.value = .6; wg.gain.value = .018; lfo.frequency.value = .09; lg.gain.value = .010;
     lfo.connect(lg); lg.connect(wg.gain); w.connect(wf); wf.connect(wg); wg.connect(out); w.start(); lfo.start();
   },
-  toggle(v = !this.on) { this.on = v; if (this.c) { this.c.resume(); this.out.gain.setTargetAtTime(v ? .85 : 0, this.c.currentTime, .12); } },
+  toggle(v = !this.on) { this.on = v; if (this.c) { this.wake(); this.out.gain.setTargetAtTime(v ? .85 : 0, this.c.currentTime, .12); } },
   ding(m, vel = .5, when = 0, to = this.bus, pan = 0) {
     const c = this.c; if (!c) return;
     const s = c.createBufferSource(), g = c.createGain(); s.buffer = this.tine; s.playbackRate.value = pow(2, (m - 72) / 12); g.gain.value = vel * .55;
@@ -1990,7 +2004,7 @@ S.theme = card.theme; S.col = copyTheme(S.theme); document.body.dataset.theme = 
 $('#s-from').value = card.to || card.from;   // 收到的人再转送时，落款先填他自己的名字
  $('#s-msg').value = card.msg === L.msg ? '' : card.msg; $('#s-msg').placeholder = L.msg;
 intro();
-document.addEventListener('visibilitychange', () => { if (Au.c) document.hidden ? Au.c.suspend() : Au.c.resume(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Au.c) Au.c.suspend().catch(() => { }); } else Au.wake(); });
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); let n = 0; try { n = Date.now() - (+sessionStorage.xmasLost || 0); sessionStorage.xmasLost = Date.now(); } catch { } if (n > 20000) location.reload(); else document.body.classList.add('nogl'); });
 addEventListener('hashchange', () => { if (readHash()) location.reload(); });   // 同一个标签页里打开另一条专属链接
 (document.fonts ? Promise.race([Promise.all([document.fonts.load('30px XmasKai', '圣'), document.fonts.load('30px XmasScript', 'M')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).catch(() => { }).then(() => { document.body.classList.add('ready'); requestAnimationFrame(ms => { last = ms; frame(ms); }); });
