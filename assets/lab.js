@@ -68,6 +68,27 @@
     return self;
   };
 
+  /* ---- how many solver steps to do now. `steps` is meant per 1/60 s, so water moves at the same speed on a 60 Hz and a 240 Hz screen;
+   *      a fast screen gets 60 to 100 pictures a second, a slow one never more than a quarter extra per picture ---- */
+  Lab.pace = function () {
+    var owed = 0;
+    return function (dt, steps) {
+      owed = Math.min(owed + dt * 60 * steps, steps * 1.25);
+      if (owed < steps * 0.55) return 0;
+      var n = Math.floor(owed); owed -= n; return n;
+    };
+  };
+
+  /* ---- people who turned animations off get one finished picture: work() runs in short slices until it returns false, then done() draws once ---- */
+  Lab.still = function (loop, work, done) {
+    (function slice() {
+      if (!loop.paused) return;
+      var t = performance.now(), more = true;
+      while (more && performance.now() - t < 20) more = work();
+      if (more) setTimeout(slice, 4); else done();
+    })();
+  };
+
   /* ---- controls ---- */
   var uid = 0;
   function tag(name, cls, text) { var e = document.createElement(name); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }

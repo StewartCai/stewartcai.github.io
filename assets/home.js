@@ -7,7 +7,7 @@
    * lattice-Boltzmann solver in flow.js. The lattice flows along +x, the page draws that as "down". */
   function tunnel(host) {
     var h1 = host.querySelector("h1"), btn = document.getElementById("flow-pause"), cv, fl, dye, inlet, NX, NY, cell, img, px, small = document.createElement("canvas"), sctx = small.getContext("2d");
-    var steps = 7, cost = 0, trail = [], width = 0;
+    var steps = 7, cost = 0, trail = [], width = 0, pace = Lab.pace(), loop, job = 0;
 
     function letters(W, H) {
       var c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true }), box = host.getBoundingClientRect(), cs = getComputedStyle(h1);
@@ -34,7 +34,18 @@
       dye = new Dye(fl, W < 640 ? 2 : 2.4, 3, 0.05);
       inlet = Lab.lanes(dye.my, W / (W < 640 ? 24 : 40)); dye.fill(inlet);
       small.width = dye.my; small.height = dye.mx; img = sctx.createImageData(dye.my, dye.mx); px = new Uint32Array(img.data.buffer);
-      draw();
+      draw(); settle();
+    }
+
+    // with animations turned off the water does not run by itself: show the flow as one finished picture, not as straight stripes
+    function settle() {
+      if (!loop || !loop.paused) return;
+      var me = ++job, left = Math.round(1.5 * NX / fl.u0);
+      Lab.still(loop, function () {
+        if (me !== job) return false;
+        fl.step(9); dye.advect(9, inlet); left -= 9;
+        return left > 0;
+      }, function () { if (me !== job) return; if (!fl.ok()) { fl.reset(); dye.fill(inlet); } draw(); });
     }
 
     function draw() {
@@ -56,9 +67,9 @@
       trail = trail.slice(-1);
     }
 
-    function frame() {
-      if (!fl) return;
-      var t = performance.now(); stir(); fl.step(steps); dye.advect(steps, inlet);
+    function frame(dt) {
+      var n = fl ? pace(dt, steps) : 0; if (!n) return;
+      var t = performance.now(); stir(); fl.step(n); dye.advect(n, inlet);
       if (!fl.ok()) { fl.reset(); dye.fill(inlet); }
       draw();
       cost += (performance.now() - t - cost) * 0.1;
@@ -67,7 +78,7 @@
 
     cv = Lab.canvas(host, "Coloured streams of water falling past the letters of the name and rolling up into eddies", build);
     host.prepend(cv.el); cv.start();
-    var loop = Lab.run(host, frame); Lab.onTheme(draw);
+    loop = Lab.run(host, frame); Lab.onTheme(draw); settle();
     function name() { btn.textContent = loop.paused ? "Start the water" : "Stop the water"; }
     btn.hidden = false; name(); btn.addEventListener("click", function () { loop.toggle(); name(); });
     host.addEventListener("pointermove", function (e) {

@@ -68,7 +68,7 @@
     var cv, fl, dye, NX, NY, small, sctx, spix, simg, wall, wctx, mask, mctx, inlet;
     var shape = "cylinder", view = mini ? "dye" : "dye", tool = "stir", Re = mini ? 160 : 100, D = 1, K = 4;
     var pts = [], steps = 5, cost = 0, say, reCtl, shapeCtl, viewCtl, loop;
-    var beat = new Beat(), cd = 0, since = 0;
+    var beat = new Beat(), cd = 0, since = 0, pace = Lab.pace(), job = 0;
 
     host.classList.add("stage-flow");
     cv = Lab.canvas(host, "Water flowing past an obstacle, coloured with streaks of dye", build);
@@ -83,11 +83,23 @@
       wall = document.createElement("canvas"); wall.width = NX * K; wall.height = NY * K; wctx = wall.getContext("2d");
       mask = document.createElement("canvas"); mask.width = NX; mask.height = NY; mctx = mask.getContext("2d", { willReadFrequently: true });
       place(shape);
-      draw();
+      draw(); settle();
+    }
+
+    // with animations turned off, show a finished wake instead of straight stripes
+    function settle() {
+      if (!loop || !loop.paused) return;
+      var me = ++job, left = Math.round(NX / fl.u0);
+      Lab.still(loop, function () {
+        if (me !== job) return false;
+        for (var i = 0; i < 8; i++) { fl.step(); if (!mini) stats(); }
+        dye.advect(8, inlet); left -= 8;
+        return left > 0;
+      }, function () { if (me !== job) return; if (!fl.ok()) { fl.reset(); dye.fill(inlet); restat(); } draw(); if (say) report(); });
     }
 
     function place(name) {
-      shape = name; wctx.clearRect(0, 0, wall.width, wall.height); wctx.fillStyle = "#000";
+      job++; shape = name; wctx.clearRect(0, 0, wall.width, wall.height); wctx.fillStyle = "#000";
       SHAPES[name](wctx, wall.width, wall.height); solidify(); restat();
       if (name !== "empty") fl.nudge(NX * 0.24 + NY * 0.2, NY / 2, NY / 9);
     }
@@ -113,16 +125,17 @@
       if (since > 1000) beat.add(fl.liftY / F, fl.time);
     }
 
-    function frame() {
-      var t0 = performance.now(), i;
+    function frame(dt) {
+      var n = pace(dt, steps), t0 = performance.now(), i;
+      if (!n) return;
       stir();
-      for (i = 0; i < steps; i++) { fl.step(); if (!mini) stats(); }
-      if (view === "dye" || mini) dye.advect(steps, inlet);
+      for (i = 0; i < n; i++) { fl.step(); if (!mini) stats(); }
+      if (view === "dye" || mini) dye.advect(n, inlet);
       if (!fl.ok()) { fl.reset(); dye.fill(inlet); restat(); }
       draw();
       cost += (performance.now() - t0 - cost) * 0.1;           // keep each frame short on slow machines
       if (cost > 15 && steps > 2) { steps--; cost *= 0.8; } else if (cost < 8 && steps < (mini ? 5 : 8)) { steps++; cost *= 1.15; }
-      if (say && fl.time % 5 < steps) report();
+      if (say && fl.time % 5 < n) report();
     }
 
     function draw() {
@@ -197,11 +210,11 @@
     }
 
     loop = Lab.run(host, frame);
-    Lab.onTheme(draw);
+    Lab.onTheme(draw); settle();
     if (mini) return;
 
     /* ---- panel ---- */
-    shapeCtl = Lab.choice(panel, { label: "Obstacle", value: shape, options: [["cylinder", "Cylinder"], ["square", "Square"], ["wing", "Wing"], ["bank", "Tube bank"], ["empty", "Nothing"]], on: function (v) { place(v); if (loop.paused) draw(); } });
+    shapeCtl = Lab.choice(panel, { label: "Obstacle", value: shape, options: [["cylinder", "Cylinder"], ["square", "Square"], ["wing", "Wing"], ["bank", "Tube bank"], ["empty", "Nothing"]], on: function (v) { place(v); if (loop.paused) { draw(); if (Lab.reduced()) settle(); } } });
     reCtl = Lab.slider(panel, { label: "Reynolds number", min: 10, max: 1000, value: Re, log: true, show: function (v) { return String(Math.round(v)); }, on: function (v) { Re = v; measure(); restat(); } });
     viewCtl = Lab.choice(panel, { label: "Show", value: view, options: [["dye", "Dye"], ["spin", "Spin"], ["speed", "Speed"]], on: function (v) { view = v; if (v === "dye") dye.fill(inlet); if (loop.paused) draw(); } });
     Lab.choice(panel, { label: "Your pointer", value: tool, options: [["stir", "Stirs"], ["wall", "Draws walls"], ["erase", "Erases"]], on: function (v) { tool = v; cv.el.style.cursor = v === "stir" ? "grab" : "crosshair"; } });
