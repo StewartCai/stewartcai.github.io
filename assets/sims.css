@@ -6,6 +6,8 @@
 .stage-flow canvas { touch-action: pan-y; }
 [data-sim].stage-flow canvas { cursor: grab; touch-action: none; }
 [data-sim].stage-heat canvas { touch-action: none; }
+/* shown while a finished picture is being worked out, for people who turned animations off */
+.wait { position: absolute; left: var(--gut); bottom: 16px; margin: 0; padding: 7px 13px; border-radius: 3px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 15px; }
 
 /* ---- lab.html ---- */
 .tabs { border-bottom: 1px solid var(--line); }

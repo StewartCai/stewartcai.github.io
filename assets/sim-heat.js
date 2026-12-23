@@ -61,9 +61,13 @@
     function build(w, h) {
       Lx = 0.2; NX = mini ? 90 : (w < 600 ? 110 : 160); dx = Lx / NX; NY = Math.max(10, Math.round(NX * (h / 2) / w));
       plates = [new Plate(NX, NY, dx), new Plate(NX, NY, dx)]; restart();
-      if (mini) while (clock < 9) { var few = budget(); plates.forEach(function (p, i) { p.advance(MATERIALS[mats[i]].a, few); }); clock += few; }      // the preview starts with some heat already in
-      draw();
+      if (mini) warm(9); else rest();      // the preview starts with some heat already in
+      draw(); if (say) report();
     }
+    // move on to this time without drawing anything
+    function warm(until) { while (clock < until) { var few = budget(); plates.forEach(function (p, i) { p.advance(MATERIALS[mats[i]].a, few); }); clock += few; } }
+    // with animations turned off nothing moves until you press Play: show plates that are partly warm, not two blank ones
+    function rest() { if (scene === "wall" && Lab.reduced() && (!loop || loop.paused)) warm(Lx * Lx / 25 / Math.max(MATERIALS[mats[0]].a, MATERIALS[mats[1]].a)); }
     function restart() {
       clock = 0; touched = false;
       plates.forEach(function (p) { p.fill(T0); p.left = scene === "wall" ? HOT : NaN; });
@@ -120,6 +124,10 @@
           }
         }
         octx.putImageData(img, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(off, 0, i * (H + gap), w, H);
+        if (!mini) {      // at 20 °C a plate has the colour of the page, so it gets an outline, and the hot wall is drawn as a strip
+          g.strokeStyle = Lab.css(P.soft, 0.5); g.lineWidth = 1; g.strokeRect(0.5, i * (H + gap) + 0.5, w - 1, H - 1);
+          if (scene === "wall") { g.fillStyle = Lab.css(P.hot); g.fillRect(0, i * (H + gap), 6, H); }
+        }
       }
       // labels
       g.textBaseline = "top"; g.font = Lab.font(mini ? 15 : 20, 700);
@@ -159,9 +167,9 @@
     ["Top plate", "Bottom plate"].forEach(function (label, i) {
       var box = Lab.tag("div", "ctl"), l = Lab.tag("label", "", label), e = document.createElement("select"); e.id = "mat" + i; l.htmlFor = e.id;
       names.forEach(function (n) { var o = Lab.tag("option", "", n[1]); o.value = n[0]; o.selected = n[0] === mats[i]; e.appendChild(o); });
-      e.addEventListener("change", function () { mats[i] = e.value; restart(); cap(); draw(); report(); }); box.append(l, e); panel.appendChild(box); sel.push(e);
+      e.addEventListener("change", function () { mats[i] = e.value; restart(); rest(); cap(); draw(); report(); }); box.append(l, e); panel.appendChild(box); sel.push(e);
     });
-    sceneCtl = Lab.choice(panel, { label: "Heat from", value: scene, options: [["wall", "Hot left wall"], ["rod", "Your pointer"]], on: function (v) { scene = v; restart(); draw(); report(); } });
+    sceneCtl = Lab.choice(panel, { label: "Heat from", value: scene, options: [["wall", "Hot left wall"], ["rod", "Your pointer"]], on: function (v) { scene = v; restart(); rest(); draw(); report(); } });
     speedCtl = Lab.slider(panel, { label: "Clock speed", min: 1, max: 1000, value: speed, log: true, show: function (v) { return (v < 10 ? v.toFixed(1) : Math.round(v)) + " × real time"; }, on: function (v) { speed = Math.min(v, topSpeed()); if (v > speed) speedCtl.set(speed, true); } });
     function cap() { if (speed > topSpeed()) { speed = topSpeed(); speedCtl.set(speed, true); } }
     Lab.choice(panel, { label: "Pointer is", value: tool, options: [["hot", "100 °C"], ["cold", "0 °C"]], on: function (v) { tool = v; } });

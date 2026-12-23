@@ -45,7 +45,7 @@
         if (me !== job) return false;
         fl.step(9); dye.advect(9, inlet); left -= 9;
         return left > 0;
-      }, function () { if (me !== job) return; if (!fl.ok()) { fl.reset(); dye.fill(inlet); } draw(); });
+      }, function () { if (me !== job) return; if (!fl.ok()) { fl.reset(); dye.fill(inlet); } draw(); }, host);
     }
 
     function draw() {

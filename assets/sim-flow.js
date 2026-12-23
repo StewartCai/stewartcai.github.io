@@ -95,7 +95,7 @@
         for (var i = 0; i < 8; i++) { fl.step(); if (!mini) stats(); }
         dye.advect(8, inlet); left -= 8;
         return left > 0;
-      }, function () { if (me !== job) return; if (!fl.ok()) { fl.reset(); dye.fill(inlet); restat(); } draw(); if (say) report(); });
+      }, function () { if (me !== job) return; if (!fl.ok()) { fl.reset(); dye.fill(inlet); restat(); } draw(); if (say) report(); }, mini ? null : host);
     }
 
     function place(name) {

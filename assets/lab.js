@@ -79,13 +79,18 @@
     };
   };
 
-  /* ---- people who turned animations off get one finished picture: work() runs in short slices until it returns false, then done() draws once ---- */
-  Lab.still = function (loop, work, done) {
+  /* ---- people who turned animations off get one finished picture: work() runs in short slices until it returns false, then done() draws once.
+   *      If that takes longer than a moment, a line on `host` says what is going on ---- */
+  Lab.still = function (loop, work, done, host) {
+    var from = performance.now(), note = null;
+    function tidy() { if (note) note.remove(); note = null; }
     (function slice() {
-      if (!loop.paused) return;
+      if (!loop.paused) { tidy(); return; }
       var t = performance.now(), more = true;
       while (more && performance.now() - t < 20) more = work();
-      if (more) setTimeout(slice, 4); else done();
+      if (!more) { tidy(); done(); return; }
+      if (host && !note && t - from > 400) { note = tag("p", "wait", "Working out the picture…"); host.appendChild(note); }
+      setTimeout(slice, 4);
     })();
   };
 
