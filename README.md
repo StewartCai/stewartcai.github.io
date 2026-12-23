@@ -3,7 +3,7 @@
 My website: <https://stewartcai.github.io>
 
 - **Simulations** (`lab.html`): flow past an obstacle, heat conduction, a distillation column and tank level control. They run in the browser, and each page says how it was checked.
-- **Calculators** (`tools.html`): 14 of them, from steam tables to ODE solvers.
+- **Calculators** (`tools.html`): 18 of them, from steam tables and heat and mass transfer to ODE solvers.
 - **Skills** (`skills.html`): six skills for Claude. The files are in `plugins/chem-eng-kit`.
 
 ## Install the skills
